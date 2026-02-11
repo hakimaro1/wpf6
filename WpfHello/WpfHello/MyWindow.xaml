@@ -1,0 +1,103 @@
+﻿<Window x:Class="WpfHello.MyWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfHello"
+        mc:Ignorable="d"
+        Title="MyWindow" Height="450" Width="800" Background="{StaticResource gradientStyle}">
+
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="MinHeight" Value="50"/>
+            <Setter Property="MinWidth" Value="50"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Width" Value="70"/>
+            <Setter Property="Height" Value="70"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Rectangle>
+                                <Rectangle.Fill>
+                                    <RadialGradientBrush>
+                                        <GradientStop Color="Blue" Offset="0" />
+                                        <GradientStop Color="BlueViolet" Offset="1" />
+                                    </RadialGradientBrush>
+                                </Rectangle.Fill>
+                                <Rectangle.LayoutTransform>
+                                    <RotateTransform Angle="45" />
+                                </Rectangle.LayoutTransform>
+                            </Rectangle>
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <!-- Триггеры внутри шаблона -->
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard Name="ExpandStoryboard">
+                                        <Storyboard Duration="0:0:1">
+                                            <DoubleAnimation 
+                                                Storyboard.TargetProperty="FontSize"
+                                                To="20"
+                                                FillBehavior="HoldEnd"/>
+                                            <DoubleAnimation
+                                                Storyboard.TargetProperty="Width"
+                                                To="100"
+                                                FillBehavior="HoldEnd"/>
+                                            <DoubleAnimation
+                                                Storyboard.TargetProperty="Height"
+                                                To="100"
+                                                FillBehavior="HoldEnd"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <!-- Плавный возврат к исходным значениям -->
+                                    <StopStoryboard BeginStoryboardName="ExpandStoryboard"/>
+                                    <BeginStoryboard Name="ShrinkStoryboard">
+                                        <Storyboard Duration="0:0:1">
+                                            <DoubleAnimation
+                                                Storyboard.TargetProperty="FontSize"
+                                                To="12"
+                                                FillBehavior="HoldEnd"/>
+                                            <DoubleAnimation
+                                                Storyboard.TargetProperty="Width"
+                                                To="70"
+                                                FillBehavior="HoldEnd"/>
+                                            <DoubleAnimation
+                                                Storyboard.TargetProperty="Height"
+                                                To="70"
+                                                FillBehavior="HoldEnd"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <TextBox x:Name="textBox"
+                 HorizontalAlignment="Left"
+                 Margin="130,135,0,0" 
+                 TextWrapping="Wrap"
+                 VerticalAlignment="Top" 
+                 Height="80" Width="120" 
+                 TextChanged="textBox_TextChanged"/>
+
+        <Button Content="Отправить"
+                HorizontalAlignment="Left"
+                Margin="130,271,0,0"
+                VerticalAlignment="Top"
+                Click="Button_Click"/>
+    </Grid>
+</Window>
